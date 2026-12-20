@@ -1,6 +1,6 @@
-# Uji Kompetensi Praktikum Matakuliah DevOps: CI/CD Workflow (Branch -> PR -> Merge -> Auto-Deploy)
+# Praktikum Uji Kompetensi Matakuliah DevOps: CI/CD Workflow (Branch -> PR -> Merge -> Auto-Deploy)
 
-Selamat datang di **Uji Kompetensi Praktikum Matakuliah DevOps**! Di praktikum ini, adik-adik mahasiswa boleh menggunakan bantuan AI untuk menulis kode aplikasi dan unit test, **tetapi adik-adik mahasiswa wajib menerapkan alur kerja Git & CI/CD yang benar**.
+Selamat datang di **Praktikum Uji Kompetensi Matakuliah DevOps**! Di praktikum ini, adik-adik mahasiswa boleh menggunakan bantuan AI untuk menulis kode aplikasi dan unit test, **tetapi adik-adik mahasiswa wajib menerapkan alur kerja Git & CI/CD yang benar**.
 
 ## Pilihan Tech Stack
 Adik-adik mahasiswa bebas memilih salah satu stack berbasis web berikut (tanpa database):
