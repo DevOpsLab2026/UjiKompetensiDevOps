@@ -29,8 +29,10 @@ Selamat datang di **Praktikum Uji Kompetensi Matakuliah DevOps**! Di praktikum i
 5. Aktifkan **Branch Protection** pada branch `main`:
    - Buka **Settings → Branches → Add classic branch protection rule**.
    - Branch name pattern: `main`.
-   - Centang **Require a pull request before merging** → **Create**.
-   - *(Setelah PR #1 hijau)* Edit rule `main` → centang **Require status checks to pass before merging** dan pilih `test`.
+   - Centang **Require a pull request before merging**, lalu **hapus centang (uncheck) `Require approvals`** (karena mahasiswa bekerja sendiri di repo masing-masing sehingga tidak bisa meng-approve PR miliknya sendiri).
+   - *(Opsional)* Centang **Do not allow bypassing the above settings**.
+   - Klik **Create**.
+   - *(Setelah PR #1 hijau)* Edit rule `main` → centang **Require status checks to pass before merging** dan pilih `test` → **Save changes**.
 
 ---
 
