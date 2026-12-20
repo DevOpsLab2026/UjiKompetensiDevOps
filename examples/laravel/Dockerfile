@@ -23,6 +23,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts
 COPY . .
 
 RUN cp -n .env.example .env || true \
+    && sed -i 's/^SESSION_DRIVER=.*/SESSION_DRIVER=file/' .env \
+    && sed -i 's/^CACHE_STORE=.*/CACHE_STORE=file/' .env \
     && php artisan key:generate --force \
     && chown -R www-data:www-data storage bootstrap/cache
 
