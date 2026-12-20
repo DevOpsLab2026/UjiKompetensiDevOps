@@ -7,8 +7,11 @@ Selamat datang di **Praktikum Uji Kompetensi Matakuliah DevOps**! Di praktikum i
 ---
 
 ## Langkah Setup Awal (Wajib Sebelum Fitur 1)
-1. Klik **`Use this template` → `Create a new repository`** di akun GitHub adik-adik mahasiswa (set **Public**).
-2. Hubungkan **VM Debian** masing-masing ke repository ini menggunakan **Self-Hosted Runner**:
+1. **Siapkan Akun GitHub & Personal Access Token (PAT):**
+   - Pastikan memiliki akun GitHub pribadi yang aktif.
+   - Buat **Personal Access Token (PAT)** di GitHub: **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**, centang scope **`repo`** dan **`workflow`**, lalu simpan token (`ghp_...`) tersebut sebagai pengganti password saat melakukan `git push`.
+2. Klik **`Use this template` → `Create a new repository`** di akun GitHub adik-adik mahasiswa (set **Public**).
+3. Hubungkan **VM Debian** masing-masing ke repository ini menggunakan **Self-Hosted Runner**:
    - Buka **Settings → Actions → Runners → New self-hosted runner** (Linux).
    - SSH ke VM Debian masing-masing (`ssh <NIM>@<IP-VM>`, password `<NIM>`), lalu jalankan:
      ```bash
@@ -18,12 +21,12 @@ Selamat datang di **Praktikum Uji Kompetensi Matakuliah DevOps**! Di praktikum i
      sudo ./svc.sh start
      ```
    - Pastikan status runner di GitHub berubah menjadi **Idle** (hijau).
-3. Clone repository milik sendiri ke laptop:
+4. Clone repository milik sendiri ke laptop:
    ```bash
    git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
    cd <NAMA-REPO>
    ```
-4. Aktifkan **Branch Protection** pada branch `main`:
+5. Aktifkan **Branch Protection** pada branch `main`:
    - Buka **Settings → Branches → Add classic branch protection rule**.
    - Branch name pattern: `main`.
    - Centang **Require a pull request before merging** → **Create**.
