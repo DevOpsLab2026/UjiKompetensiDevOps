@@ -1,0 +1,62 @@
+name: CI/CD Pipeline
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  # Job 1: Continuous Integration (berjalan otomatis saat Pull Request ke main)
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect stack & run tests
+        run: |
+          if [ -f "requirements.txt" ]; then
+            echo "Detected Python project"
+            python -m pip install --upgrade pip
+            pip install -r requirements.txt
+            pytest
+          elif [ -f "composer.json" ]; then
+            echo "Detected Laravel/PHP project"
+            composer install --no-interaction --prefer-dist
+            if [ -f ".env.example" ] && [ ! -f ".env" ]; then
+              cp .env.example .env
+              php artisan key:generate
+            fi
+            php artisan test
+          elif [ -f "package.json" ]; then
+            echo "Detected Node/React/Vue project"
+            npm ci || npm install
+            npm test -- --run || npm test
+            npm run build
+          else
+            echo "ERROR: Tidak ditemukan requirements.txt, composer.json, atau package.json di root repository!"
+            exit 1
+          fi
+
+  # Job 2: Continuous Deployment (berjalan otomatis di VM Debian saat merge ke main)
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+
+      - name: Verify docker-compose.yml exists
+        run: |
+          if [ ! -f "docker-compose.yml" ] && [ ! -f "compose.yml" ]; then
+            echo "ERROR: docker-compose.yml tidak ditemukan di root repository!"
+            exit 1
+          fi
+
+      - name: Deploy application to VM with Docker Compose
+        run: |
+          docker compose down --remove-orphans || true
+          docker compose up -d --build
+          docker compose ps
