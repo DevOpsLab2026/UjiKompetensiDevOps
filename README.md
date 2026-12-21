@@ -2,45 +2,37 @@
 
 Selamat datang di **Praktikum Uji Kompetensi Matakuliah DevOps**! Di praktikum ini, adik-adik mahasiswa boleh menggunakan bantuan AI untuk menulis kode fitur dan unit test pada aplikasi **Laravel** ini, **tetapi wajib menerapkan alur kerja Git & CI/CD yang benar**.
 
-> Repository template ini sudah berisi proyek **Laravel** siap pakai lengkap dengan `Dockerfile`, `docker-compose.yml`, dan `.github/workflows/ci-cd.yml` (port `8080`, tanpa database).
+> Repository ini sudah disiapkan khusus untuk masing-masing mahasiswa (bersifat **Private**) dan sudah berisi proyek **Laravel** siap pakai lengkap dengan `Dockerfile`, `docker-compose.yml`, dan `.github/workflows/ci-cd.yml` (port `8080`, tanpa database).
 
 ---
 
 ## Langkah Setup Awal (Wajib Sebelum Fitur 1)
-1. **Siapkan Akun GitHub & Personal Access Token (PAT):**
-   - Pastikan memiliki akun GitHub pribadi yang aktif.
-   - Buat **Personal Access Token (PAT)** di GitHub: **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**, centang scope **`repo`** dan **`workflow`**, lalu simpan token (`ghp_...`) tersebut sebagai pengganti password saat melakukan `git push`.
-2. Klik **`Use this template` → `Create a new repository`** di akun GitHub adik-adik mahasiswa (set **Public**).
-3. Hubungkan **VM Debian** masing-masing ke repository ini menggunakan **Self-Hosted Runner**:
-   - Buka **Settings → Actions → Runners → New self-hosted runner** (Linux).
+1. **Accept Collaborator Invitation & Siapkan PAT:**
+   - Terima undangan *collaborator* repository yang dikirim ke akun GitHub / email adik-adik mahasiswa.
+   - Pastikan sudah membuat **Personal Access Token (PAT)** di GitHub (**Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**, centang scope **`repo`** dan **`workflow`**) sebagai pengganti password saat `git push`.
+2. **Hubungkan VM Debian ke Repository ini (Self-Hosted Runner):**
+   - Buka **Settings → Actions → Runners → New self-hosted runner** (Linux) pada repository ini.
    - SSH ke VM Debian masing-masing (`ssh <NIM>@<IP-VM>`, password `<NIM>`), lalu jalankan:
      ```bash
      cd /opt/actions-runner
-     ./config.sh --url https://github.com/<USERNAME>/<NAMA-REPO> --token <TOKEN_DARI_GITHUB>
+     ./config.sh --url https://github.com/<OWNER>/<NAMA-REPO> --token <TOKEN_DARI_GITHUB>
      sudo ./svc.sh install
      sudo ./svc.sh start
      ```
    - Pastikan status runner di GitHub berubah menjadi **Idle** (hijau).
-4. Clone repository milik sendiri ke laptop:
+3. **Clone Repository ke Laptop:**
    ```bash
-   git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
+   git clone https://github.com/<OWNER>/<NAMA-REPO>.git
    cd <NAMA-REPO>
    ```
-5. Aktifkan **Branch Protection** pada branch `main`:
-   - Buka **Settings → Branches → Add classic branch protection rule**.
-   - Branch name pattern: `main`.
-   - Centang **Require a pull request before merging**, lalu **hapus centang (uncheck) `Require approvals`** (karena mahasiswa bekerja sendiri di repo masing-masing sehingga tidak bisa meng-approve PR miliknya sendiri).
-   - *(Opsional)* Centang **Do not allow bypassing the above settings**.
-   - Klik **Create**.
-   - *(Setelah PR #1 hijau)* Edit rule `main` → centang **Require status checks to pass before merging** dan pilih `test` → **Save changes**.
 
 ---
 
 ## Aturan Pengerjaan 5 Fitur
-1. **Dilarang `push` langsung ke `main`.**
+1. **Dilarang `push` langsung ke `main`!** Seluruh perubahan wajib melalui **Pull Request** (riwayat *branch*, *PR*, dan *Actions* menjadi komponen penilaian utama).
 2. Setiap fitur wajib dikerjakan pada **branch terpisah** (contoh: `feat/fitur-1`, `feat/fitur-2`, dst.).
 3. Setiap fitur wajib memiliki **minimal 1 unit/feature test** di folder `tests/` yang diuji otomatis oleh `php artisan test`.
-4. Alur per fitur:
+4. Alur per fitur (ulangi 5 kali untuk 5 fitur):
    ```text
    git checkout main && git pull origin main
    git checkout -b feat/fitur-X
